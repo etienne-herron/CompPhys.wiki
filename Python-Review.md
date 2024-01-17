@@ -1,6 +1,7 @@
 Welcome to the CompPhys wiki!
 
-\\\# code to make plot here
+```python 
+# code to make plot here
 
 ##x = np.arange(10) - commented out
 
@@ -31,4 +32,6 @@ plt.xlabel("x")
 plt.ylabel("y")
 plt.title("A Beautiful Plot", fontsize = 20)
 plt.legend()
-\\\
+```
+
+
