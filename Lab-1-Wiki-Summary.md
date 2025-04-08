@@ -180,10 +180,10 @@ mymiles = feet2miles(myfeet)
 print(mymiles)
 ```
 
-# Plotting \
+# Plotting 
 Using matplotlib, relationships can be graphed; for example: 
 
-$$ y = yi + vyi * t + (1/2) * at^2 $$
-$$ v = vyi + ay*t $$
+$$ y = yi + vyi * t + (1/2) \times at^2 $$
+$$ v = vyi + ay\timest $$
 
 
