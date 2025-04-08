@@ -186,4 +186,5 @@ Using matplotlib, relationships can be graphed; for example:
 $$ y = yi + vyi * t + (1/2)* at^2 $$
 $$ v = vyi + ay * t $$
 
+![image](https://github.com/user-attachments/assets/55ab9cb7-cdbe-4038-8af5-246243f1dc41)
 
