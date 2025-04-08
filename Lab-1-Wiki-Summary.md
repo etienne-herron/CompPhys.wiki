@@ -183,7 +183,7 @@ print(mymiles)
 # Plotting 
 Using matplotlib, relationships can be graphed; for example: 
 
-$$ y = yi + vyi * t + (1/2) \times at^2 $$
-$$ v = vyi + ay\timest $$
+$$ y = yi + vyi * t + (1/2)* at^2 $$
+$$ v = vyi + ay * t $$
 
 
