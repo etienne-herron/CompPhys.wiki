@@ -1,4 +1,4 @@
-# Goal:\\
+# Goal
 The goal of this lab is to review and refresh basic skills in coding such as loops, conditionals, plotting, python syntax, etc. 
 
 At the start of the lab, we focused on using formatted print statements, correcting lines of code that had errors, as such: 
@@ -118,7 +118,7 @@ print(allstrings)
 for word in allstrings:
   word += allstrings
 ```
-# **Conditionals**
+# Conditionals
 Using the 'assert' function, a user can verify relationships such as which product is greater. Under the *condition* that the statement is false, the python code should return an error. This can be used to identify outliers or false conditions. 
 
 ```python
@@ -148,7 +148,7 @@ for i in range(len(x)):
     print(f'The index that they differ is index {i}') 
 ```
 
-# ** Functions**
+# Functions
 ```python
 # Your code here
 def feet2miles(feet):
@@ -183,7 +183,7 @@ print(mymiles)
 # **Plotting** \\
 Using matplotlib, relationships can be graphed; for example: 
 
-y = y_i + vy<sub>i * t + (1/2) * a<sub>t<sup>2 
-v = vy<sub>i + a<sub>y<sup>t 
+y = y<sub>i + vy<sub>i * t + (1/2) * a</sub>t</sup>2 
+v = vy</sub>i + a</sub>y</sup>t 
 
 
