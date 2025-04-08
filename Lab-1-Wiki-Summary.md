@@ -28,7 +28,7 @@ Using text boxes in Python, you can change the font to be bolded, or italicized,
 
 $$ V = V_0 + at $$
 $$ d = V_it + 1/2at^2 $$
-$$  V_f^2 = V_i^2 + 2ad $$
+$$  V_f**2 = V_i**2 + 2ad $$
 
 **LOL this is bold**
 *Italicst*
