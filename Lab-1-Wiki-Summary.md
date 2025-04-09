@@ -185,6 +185,58 @@ Using matplotlib, relationships can be graphed; for example:
 
 $$ y = yi + vyi * t + (1/2)* at^2 $$
 $$ v = vyi + ay * t $$
+```python
+# Your code here
+import matplotlib.pyplot as plt
+
+yi = 50
+vyi = 15
+a = -9.8
+
+
+tmax = 5.07
+t = np.linspace(0,tmax,100)
+plt.figure()
+
+y = yi + vyi*t + (1/2)*a*t**2
+vy = vyi + a*t
+plt.figure(figsize= (9,3))
+plt.subplot(1,3,1)
+plt.plot(t,y)
+plt.xlabel('time')
+plt.ylabel('Position (x)')
+a = 9.8*t/t
+plt.title('Position vs. time')
+plt.subplot(1,3,2)
+plt.plot(t,a)
+plt.xlabel('time')
+plt.ylabel('Acceleration(m*s^2)')
+plt.title('Acceleration vs. time')
+plt.subplot(1,3,3)
+plt.plot(t,vy)
+plt.xlabel('time')
+plt.title('Velocity vs. time')
+plt.xlabel('time')
+```
 
 ![image](https://github.com/user-attachments/assets/55ab9cb7-cdbe-4038-8af5-246243f1dc41)
+
+We may also use plt.plot to plot things such as sin and cosine curves
+```python
+# Your code here'
+plt.figure(figsize = (11,11))
+plt.subplot(2,1,1)
+x = np.arange(0,2*np.pi,0.063)
+y = np.sin(x)
+plt.title('Sin(x)')
+plt.ylabel("Radians")
+plt.plot(x,y)
+plt.figure(figsize = (11,11))
+plt.subplot(2,1,2)
+y = np.cos(x)
+plt.title('Cos(x)')
+plt.ylabel('Radians')
+plt.plot(x,y)
+```
+![image](https://github.com/user-attachments/assets/f19f02ad-527c-4e77-8ff4-a0eb684f1543)
 
