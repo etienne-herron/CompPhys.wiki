@@ -239,4 +239,6 @@ plt.ylabel('Radians')
 plt.plot(x,y)
 ```
 ![image](https://github.com/user-attachments/assets/f19f02ad-527c-4e77-8ff4-a0eb684f1543)
+![image](https://github.com/user-attachments/assets/a69e3bad-cfa0-4b5c-b6ac-6d3a437b30ea)
+
 
