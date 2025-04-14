@@ -63,6 +63,7 @@ def calculate(t,n_nuclei,dt,tau):
 ```
 
 ## Plugging in Values and plotting
+```Python
 # define initial values
 N0 = 100 # initial value
 tau = 1 # halflife
