@@ -44,7 +44,7 @@ The function will:
 
 return: t, n_nuclei arrays
 ## Initialize
-````Python
+```Python
 # write function initialize here
 def initialize(N0,tau,tmax,dt): 
   nsteps = int(tmax/dt)
