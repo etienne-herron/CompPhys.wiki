@@ -1,4 +1,5 @@
 To start, ensure we have the correct modules imported
+# Necessary Modules
 ```Python
 # We will import the modules that we need in the first cell
 # so we don't have to run this part repeatedly
@@ -10,6 +11,7 @@ from astropy.table import Table
 from matplotlib import image 
 %matplotlib inline
 ```
+# Modulo Operator
 the modulo operator, (%) returns the remainder after performing division. For example, after performing the operation 9 % 2, the return value should be 1, since 9 is an odd number and cannot evenly be divided by 2. 
 
 Below is a function that utilizes this modulo to differentiate between even and odd numbers
@@ -23,6 +25,7 @@ def oddeven(n):
   elif (n%2) == 1: 
     print("odd number")
 ```
+#!wget 
 "!wget" allows us to read in data from a URL and "!ls"  checks out the contents of the directory
 
 By referring to the URL, you can specify which column of the data is what.
@@ -73,4 +76,76 @@ plt.text(10000,10,"white dwarfs")
 plt.text(5000, 0, "giants")
 ```
 ![image](https://github.com/user-attachments/assets/68a3a13c-1b60-4fab-b297-a08fdfe8740a)
+
+By plotting the same thing but instead with a scatter plot, the data can be represented differently. 
+```Python
+# plot again using the scatter plot command,
+plt.scatter(temp, mag, s = 20, c = temp)
+# and color code by the temperature of the star
+# note that c=mycolor is how you add color to the scatter plot.
+plt.title("temperature vs. magnitude")
+plt.xlabel("temperature", fontsize = 16)
+plt.ylabel("magnitude", fontsize =16)
+```
+![image](https://github.com/user-attachments/assets/64e7e98a-80d0-4dd9-abb9-937902237802)
+## Plotting with polar axis
+```Python
+# create an array of radial values, r, that range from 0 to 2 with 200 steps
+r = np.linspace(0,2,200)
+# create an array of angles, theta, that is 2*np.pi*r
+theta = 2*np.pi*r
+
+# the main plotting commands are in place below
+fig, ax = plt.subplots(subplot_kw={'projection': 'polar'})
+ax.plot(theta, r)
+ax.set_rmax(2)
+ax.set_rticks([0.5, 1, 1.5, 2])  # Less radial ticks
+ax.set_rlabel_position(-22.5)  # Move radial labels away from plotted line
+ax.grid(True)
+
+ax.set_title("A line plot on a polar axis", va='bottom')
+plt.show()
+```
+![image](https://github.com/user-attachments/assets/be4023c7-2411-43f7-ac76-2c4d0e03e0d4)
+```Python
+# make another polar plot showing sine and cosine of theta
+# let theta range from zero to 2 pi, with 200 steps
+
+theta = np.linspace(0,2*np.pi,200)
+r = np.sin(theta)
+
+fig, ax = plt.subplots(subplot_kw={'projection': 'polar'},figsize=(6,6))
+
+ax.plot(theta, r)
+
+# enter code to plot cos(theta)
+ax.plot(theta,np.cos(theta))
+ax.set_rticks([0.25, .5, .75,1])  # Less radial ticks
+ax.grid(True)
+```
+![image](https://github.com/user-attachments/assets/3ba29e99-effb-458c-96e7-0b325e34c4a1)
+
+*"plt.imshow" can be used to display images obtained by using "!wget". The image must be read in after being imported by using the line of code image.imread(''), making sure to insert the proper name of the image.
+
+# Fitting
+## np.polyfit allows data to be best fit to a polynomial function. The parameters are x,y, and the degree of the expected function. If the third parameter is 1, the graph should show a linear representation of the best fit line.
+
+Example: 
+$$ V = (h/e)*v - \phi$$
+
+```Python 
+milikan_data = np.loadtxt("millikan.txt")
+v = milikan_data[:,0]
+V = milikan_data[:,1]
+c = np.polyfit(v,V,1)
+xline = np.linspace(np.min(v),np.max(v),100)
+yline = np.polyval(c,xline)
+
+plt.figure(figsize=(7,6))
+plt.plot(v,V,'r*',alpha=.8)
+plt.plot(xline,yline)
+
+```
+![image](https://github.com/user-attachments/assets/9ab6a5f9-6fb5-400d-936e-2d990866a74d)
+
 
