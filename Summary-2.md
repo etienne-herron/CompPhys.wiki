@@ -128,10 +128,15 @@ ax.grid(True)
 *"plt.imshow" can be used to display images obtained by using "!wget". The image must be read in after being imported by using the line of code image.imread(''), making sure to insert the proper name of the image.
 
 # Fitting
-## np.polyfit allows data to be best fit to a polynomial function. The parameters are x,y, and the degree of the expected function. If the third parameter is 1, the graph should show a linear representation of the best fit line.
+np.polyfit allows data to be best fit to a polynomial function. The parameters are x, y, and the degree of the expected function. If the third parameter is 1, the graph should show a linear representation of the best fit line.
 
 Example: 
-$$ V = (h/e)*v - \phi$$
+$$ V = (h/e)*v - \phi $$
+where V is voltage, phi is energy needed to remove electron from metal, h is Planck's constant, and e is the electron charge in Coulombs ($$ 1.6 *10^-19 $$)
+
+in this example, V is our Y and v is our x. 
+
+
 
 ```Python 
 milikan_data = np.loadtxt("millikan.txt")
@@ -147,5 +152,104 @@ plt.plot(xline,yline)
 
 ```
 ![image](https://github.com/user-attachments/assets/9ab6a5f9-6fb5-400d-936e-2d990866a74d)
+
+# Histograms
+np.random.normal will generate random values that have a normal gaussian distribution
+
+```Python
+plt.figure(figsize=(8,6))
+gauss_values = np.random.normal(size=100)
+plt.hist(gauss_values)
+print("average value = {:.2f}".format(np.mean(gauss_values)))
+print("the STD = {:.2f}".format(np.std(gauss_values)))
+avg = np.mean(gauss_values)
+std = np.std(gauss_values)
+
+# add code to plot a vertical line at the average
+# use plt.axvline()
+plt.axvline(color = "b")
+# add code to plot dotted vertical lines at 
+# average + std
+plt.axvline(std, c = "r")
+# average - std
+plt.axvline(-std, c = "y")
+
+# once your figure is set, try increasing the sample size
+# what happens to the mean and std as the sample size increases? 
+```
+![image](https://github.com/user-attachments/assets/368db147-6cab-41bd-8648-632b5ab533da)
+
+# Multi-panel plot
+Using "plt.subplot", multiple graphs can be generated next to one another. 
+
+In this example, we can show its use by plotting sin, cos, tan, and a fourth that combines the functions. 
+
+```Python
+plt.subplot(2,2,1)
+x = plt.plot(theta,np.sin(theta))
+
+plt.subplot(2,2,2)
+y = plt.plot(theta, np.cos(theta))
+
+plt.subplot(2,2,3) 
+z = plt.plot(theta,np.tan(theta))
+
+plt.subplot(2,2,4)
+x = plt.plot(theta,np.sin(theta))
+y = plt.plot(theta, np.cos(theta))
+z = plt.plot(theta,np.tan(theta))
+plt.ylim(-1.5,1.5)
+```
+![image](https://github.com/user-attachments/assets/8b29248a-4a44-4f1d-9728-51050b9edc13)
+
+#3D Plots
+
+Including time, x, and y allows for a 3D plot to be created using "ax = plt.axes(projection = '3d')"
+
+```Python
+fig = plt.figure()
+ 
+ax = plt.axes(projection = '3d')
+time = np.linspace(0,10)
+x = np.cos(time)
+y = np.sin(time)
+plt.plot(x,y,time)
+
+# add your title here!
+plt.title("3-D Data")
+```
+![image](https://github.com/user-attachments/assets/b00e89d9-14fc-4968-a5c2-a688990a0935)
+
+# Plotting white noise and frequency
+
+```Python
+
+np.random.seed(19680801)
+
+dt = 0.01
+t = np.arange(0, 30, dt)
+nse1 = np.random.randn(len(t))                 # white noise 1
+nse2 = np.random.randn(len(t))                 # white noise 2
+
+# Two signals with a coherent part at 10 Hz and a random part
+s1 = np.sin(2 * np.pi * 10 * t) + nse1
+s2 = np.sin(2 * np.pi * 10 * t) + nse2
+
+fig, axs = plt.subplots(2, 1)
+axs[0].plot(t, s1, t, s2)
+axs[0].set_xlim(0, 2)
+axs[0].set_xlabel('Time')
+axs[0].set_ylabel('s1 and s2')
+axs[0].grid(True)
+
+cxy, f = axs[1].cohere(s1, s2, 256, 1. / dt)
+axs[1].set_ylabel('Coherence')
+
+fig.tight_layout()
+plt.show()
+```
+![image](https://github.com/user-attachments/assets/3deda5b6-c5e9-45d0-91ef-05fc3f81b6b7)
+
+
 
 
