@@ -29,4 +29,4 @@ $$ dN/dt = -N/ \tau $$
 
 After integrating, we get: 
 
-$$ N(t) = N<sub>0</sub>*t<sup>(-t/\tau)</sub> $$
+$$ N(t) = N_0*t^(-t/\tau)$$
