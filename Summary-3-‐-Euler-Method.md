@@ -25,5 +25,5 @@ The standard deviation of this array is 21.55
 # Radioactive Decay
 Looking at Uranium 235, we can use the predictable behavior 
 
-$$ dN/dt = -N/ '\'tao\''
+$$ dN/dt = -N/ '\'tao\'' $$
 
