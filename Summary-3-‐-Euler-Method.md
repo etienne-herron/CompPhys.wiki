@@ -29,4 +29,4 @@ $$ dN/dt = -N/ \tau $$
 
 After integrating, we get: 
 
-$$ N(t) = N_0 t exp.(-t/\tau) $$
+$$ N(t) = N_0 t e^{-t/\tau} $$
