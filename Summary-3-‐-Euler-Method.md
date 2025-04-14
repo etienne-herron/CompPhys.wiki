@@ -23,7 +23,10 @@ The standard deviation of this array is 101.51
 The standard deviation of this array is 21.55
 
 # Radioactive Decay
-Looking at Uranium 235, we can use the predictable behavior 
+Looking at Uranium 235, we can use the predictable behavior, 
 
-$$ (dN/dt) = -(N/ \tau) $$
+$$ dN/dt = -N/ \tau $$
 
+After integrating, we get: 
+
+$$ N(t) = N<sub>0</sub>*t<sup>(-t/\tau)</sub> $$
