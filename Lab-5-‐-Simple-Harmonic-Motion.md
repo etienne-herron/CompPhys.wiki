@@ -8,7 +8,7 @@ Taking data on the motion of a spring and visualizing the time vs. position, it 
 
 ***
 
-The function to represent the motion is x(t) = A*cos(omega*t-phi), where A is the amplitude, omega represents the angular acceleration, and phi represents the phase shift. Using this function, we can calculate omega. 
+The function to represent the motion is x(t) = A*cos(ω*t-φ), where A is the amplitude, omega represents the angular acceleration, and phi represents the phase shift. Using this function, we can calculate omega. 
 
 ```python
 # calculate omega
