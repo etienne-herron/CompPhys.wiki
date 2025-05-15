@@ -5,7 +5,10 @@ Simple harmonic motion is a periodic motion that has a restoration period simila
 Taking data on the motion of a spring and visualizing the time vs. position, it looks as such: 
 ![image](https://github.com/user-attachments/assets/03bf702b-4b15-475b-909d-bd3a9915ab98)
 
-The function to represent the motion is $$x(t) = A*cos(\omega*t - \phi)$$ where A is the amplitude, omega represents the angular acceleration, and phi represents the phase shift. Using this function, we can calculate omega. 
+
+***
+
+The function to represent the motion is x(t) = A*cos(omega*t-phi), where A is the amplitude, omega represents the angular acceleration, and phi represents the phase shift. Using this function, we can calculate omega. 
 
 ```python
 # calculate omega
@@ -71,3 +74,7 @@ v0 = (-vmax)*np.sin(omega*T+phi)
 print(v0)
 ```
 Initial velocity (v0) = -0.21960642121707524
+***
+
+***
+```
