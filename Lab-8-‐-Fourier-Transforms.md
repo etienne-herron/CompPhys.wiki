@@ -197,4 +197,5 @@ plt.plot(trumpet,'r', label = 'Trumpet')
 plt.xlabel('Time')
 plt.ylabel('Amplitude')
 plt.legend()
-```![image](https://github.com/user-attachments/assets/8c5deafa-d712-4d60-a9d9-fc0dbbbcfa63)
+```
+![image](https://github.com/user-attachments/assets/8c5deafa-d712-4d60-a9d9-fc0dbbbcfa63)
