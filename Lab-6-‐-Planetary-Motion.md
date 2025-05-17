@@ -107,6 +107,11 @@ t,x,y,vx,vy = main(x0,y0,v0x,v0y,tmax,dt,cromer = True)
 ![image](https://github.com/user-attachments/assets/3d4b0d08-0dc1-4396-bff2-6a9ed48cece0)
 
 ## Orbit Analysis
+Using the functions created, we can adjust values to see what would happen with different values than our real world. We see that different velocity values would cause the sun to be shifted and therefore much closer to the Earth for half of the year. At this position, we would probably not have the ecological systems that we have, and hypothetically die from heat. 
+
+We also see that the orbit remains relatively stable regardless of how much time passes.
+
+Using the Euler method instead of Euler-Cromer shows a changing orbit, where the Earth strays from the Sun, which is not accurate. This supports Euler-Cromer as being more reliable. 
 
 ### Increased Initial velocity
 We see that the 
