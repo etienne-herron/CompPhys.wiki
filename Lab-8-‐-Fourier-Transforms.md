@@ -199,3 +199,45 @@ plt.ylabel('Amplitude')
 plt.legend()
 ```
 ![image](https://github.com/user-attachments/assets/8c5deafa-d712-4d60-a9d9-fc0dbbbcfa63)
+
+### Analyzing Frequncies
+
+```python 
+# compute the Fourier transform
+Y = fft(piano)
+
+Tmax = len(piano)/44100 # Tmax in seconds
+n=len(piano)
+power = abs(Y)
+TMAX = (len(piano))/44100 # max time in sec
+df = 1/TMAX
+freq=np.arange(int(n/2))*df
+```
+Plot 
+```python
+plt.figure()
+plt.plot(freq,power[0:n//2])
+plt.xlabel('Frequency')
+plt.ylabel('Power')
+plt.title('Piano')
+```
+![image](https://github.com/user-attachments/assets/57c0a20a-7225-48cf-97f1-74140fcef80c)
+
+```python 
+# compute the Fourier transform
+Y2 = fft(trumpet)
+
+Tmax = len(trumpet)/44100 # Tmax in seconds
+n=len(piano)
+power = abs(Y2)
+TMAX = (len(trumpet))/44100 # max time in sec
+df = 1/TMAX
+freq2=np.arange(int(n/2))*df
+
+plt.figure()
+plt.plot(freq,power[0:n//2], "r")
+plt.xlabel('Frequency')
+plt.ylabel('Power')
+plt.title('Trumpet')
+```
+![image](https://github.com/user-attachments/assets/f071a6e6-28df-4937-9795-52547e8bc3af)
