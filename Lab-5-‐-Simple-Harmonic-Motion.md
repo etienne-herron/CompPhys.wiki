@@ -74,10 +74,7 @@ v0 = (-vmax)*np.sin(omega*T+phi)
 print(v0)
 ```
 Initial velocity (v0) = -0.21960642121707524
-***
 
-***
-```
 
 ## Part 2
 ### Modeling Simple Harmonic Motion with the Euler Method
