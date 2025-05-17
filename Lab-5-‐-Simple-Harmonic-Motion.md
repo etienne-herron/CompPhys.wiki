@@ -78,3 +78,210 @@ Initial velocity (v0) = -0.21960642121707524
 
 ***
 ```
+
+## Part 2
+### Modeling Simple Harmonic Motion with the Euler Method
+First, looking at a spring with specified spring constant values as well as mass a displacement, an acceleration function is created to account for the rate of change of the spring.
+
+```python# acceleration function here
+# write the multi-line comment at the beginning
+
+k = 2.409571386984707
+m = 0.1
+dx = 0.5
+def acceleration(k,m,dx):
+  """
+  description: finds the acceleration of the oscillator
+
+
+  parameters:
+
+  return:acceleration
+
+
+  """
+  # your code here
+
+
+  a = (-k*dx)/m
+
+  return a
+```
+The initial position and velocity also is accounted for in the following code: 
+```python
+# write your initialize function
+# be sure to include your multi-line comment string
+
+def initialize(x0,v0,tmax,dt):
+  """
+  description:
+  parameters:
+  return:
+  """
+  nsteps = int(tmax/dt)
+  t = np.zeros(nsteps)
+  x = np.zeros(nsteps)
+  v = np.zeros(nsteps)
+  x[0] = x0
+  v[0] = v0
+
+  return t,x,v
+```
+Using the Euler method, we then return time, position, and velocity with the following calculate function:
+```python
+# write your calculate function here
+def calculate(t,x,v,k,m,dt):
+
+
+  # your code here
+  for i in range(1,len(t)):
+    v[i] = v[i-1] + acceleration(k,m,x[i-1])*dt
+    x[i] = x[i-1]+v[i-1]*dt
+    t[i] = t[i-1]+ dt
+
+  return t,x,v
+```
+Main function: 
+```python 
+# define the values for the initial position and velocity
+# use the values you determined from Part 1
+x0 =0.031992569920513594
+v0 =-0.21960642121707524
+
+# set the amplitude, mass and spring constant to the values from Part 1
+A = 0.055
+m =0.1
+k =2.409571386984707
+
+# Enter the period you determined from Part 1
+T = 1.3
+# set the time step to a small fraction of the period
+dt = T/100
+
+# set tmax to 5x the period
+tmax = 5*T
+
+
+# call initialize
+t,x,v = initialize(x0,v0,tmax,dt)
+
+#print(x)
+# call calculate
+t,x,v = calculate(t,x,v,k,m,dt)
+#print(x)
+
+# plot position versus time
+# set the figure size to (8,6)
+
+plt.figure(figsize = (8,6))
+plt.plot(t,x, label = 'Euler method graph')
+plt.xlabel('time')
+plt.ylabel('x-position')
+
+
+
+# overplot your analytic solution from Part 1
+T = 1.3
+omega = 2*np.pi/T
+phi = 0.1
+
+def position(A,omega,phi,t):
+
+  xpos = A*np.cos((omega*t)-phi)
+
+  return xpos
+xpos = position(A,omega,phi,t)
+
+plt.plot(t,xpos, label = 'Analytical solution')
+plt.legend()
+
+```
+![image](https://github.com/user-attachments/assets/674503f9-783f-410f-906b-f9461746fa87)
+
+### Conservation of Energy
+
+We can plot energy vs time using the formula E = KE + PE, where the kinetic energy formula is 1/2*m*v^2 and the potential energy is equal to 1/2*k*x^2. 
+
+```python
+# Your plot of energy vs time here
+E = (1/2)*m*v**2 + (1/2)*k*x**2
+plt.plot(t,E, label = ' Euler method Energy vs. time')
+plt.xlabel('Time(s)')
+plt.ylabel('Energy(J)')
+plt.legend()
+```
+![image](https://github.com/user-attachments/assets/7f878ae2-e7d5-4b47-81b8-6085b03570ee)
+## Euler Cromer
+Unlike the Euler method, the Euler-Cromer method uses velocity at the next time step to stabilize the motion graph and provide more accurate results. 
+
+```python 
+# your euler_cromer_calculate
+
+def euler_cromer_calculate(t,x,v,k,m,dt):
+
+
+  for i in range(1,len(t)):
+    v[i] = v[i-1] + acceleration(k,m,x[i-1])*dt
+    x[i] = x[i-1]+v[i]*dt
+    t[i] = t[i-1]+ dt
+
+  return t,x,v
+```
+Main Function 
+```python 
+# call euler_cromer_calculate instead of calculate
+
+# define the values for the initial position and velocity
+# use the values you determined from Part 1
+x0 =0.031992569920513594
+v0 =-0.21960642121707524
+
+# set the amplitude, mass and spring constant to the values from Part 1
+A = 0.055
+m =0.1
+k =2.409571386984707
+
+# Enter the period you determined from Part 1
+T = 1.3
+# set the time step to a small fraction of the period
+dt = T/100
+
+# set tmax to 5x the period
+tmax = 5*T
+
+
+# call initialize
+t,x,v = initialize(x0,v0,tmax,dt)
+
+#print(x)
+# call calculate
+t,x,v = euler_cromer_calculate(t,x,v,k,m,dt)
+#print(x)
+
+# plot position versus time
+# set the figure size to (8,6)
+
+plt.figure(figsize = (8,6))
+plt.plot(t,x,label = 'Euler-Cromer vs. Time')
+plt.xlabel('time(s)')
+plt.ylabel('x-position(m)')
+
+plt.legend()
+```
+![image](https://github.com/user-attachments/assets/ed9904b2-4670-4382-8370-32ef4ea3c14e)
+
+The Energy vs. time function should remain constant, as the law of conservation of energy states. 
+
+```python
+# copy your total energy vs time plot from above
+# but plot the output from the Euler-Cromer solution here
+E = (1/2)*m*v**2 + (1/2)*k*x**2
+plt.plot(t,E, label = 'Euler-Cromer Energy vs. time')
+plt.xlabel('Time(s)')
+plt.ylabel('Energy(J)')
+plt.ylim(-0.1,0.1)
+
+plt.legend()
+
+#energy is basically constant
+```![image](https://github.com/user-attachments/assets/62d803eb-41d1-4cdd-a136-a3692b35ef1a)
